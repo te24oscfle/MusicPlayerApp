@@ -1,3 +1,5 @@
+import * as albumCardModule from "./modules/albumCard.js"
+
 async function testLibraryEndpoints() {
     // ImportFromPath
     const importResponse = await window.api.importFromPath("E:/Music Library/Hurula/Klass")
@@ -196,54 +198,7 @@ function getCoverUrl(coverData) {
     return `url("data:${coverData.mimeType};base64,${coverData.imageData}")`
 }
 
-async function populateAlbumCards(albumData, container) {
-    // Create album card for each album
-    albumData.forEach(album => {
-        const card = document.createElement("div")
-        card.className = "album-card"
 
-        const cover = document.createElement("div")
-        cover.className = "cover"
-        if(album.albumCover)
-            cover.style.backgroundImage = getCoverUrl(album.albumCover)
-        
-        const metadata = document.createElement("div")
-        metadata.className = "metadata"
-
-        const title = document.createElement("p")
-        title.className = "album-title"
-        title.textContent = album.title
-
-        const artist = document.createElement("p")
-        artist.className = "album-artist"
-        artist.textContent = album.artist
-
-        metadata.append(title, artist)
-        card.append(cover, metadata)
-        container.appendChild(card)
-    });
-}
-
-function adjustAlbumCardLinewrap(albumCard) {
-    const titleElement = albumCard.querySelector(".album-title")
-    const artistElement = albumCard.querySelector(".album-artist")
-
-    if(!titleElement ||!artistElement) return;
-
-    // The height of a single line in pixels
-    const titleLineHeight = parseFloat(window.getComputedStyle(titleElement).lineHeight)
-
-    // Check if the height of the title is greater than a single line.
-    // We multiply lineHeight by 1.5 to add a safety margin.
-    const isTitleTwoLines = titleElement.offsetHeight > (titleLineHeight * 1.5)
-    if(isTitleTwoLines) {
-        // Limit artist to one line
-        artistElement.style.webkitLineClamp = "1"
-    } else {
-        // Allow artist to use two lines
-        artistElement.style.webkitLineClamp = "2"
-    }
-}
 
 function sortAlbums(albums, sortPredicate) {
     return albums.sort(sortPredicate)
@@ -300,8 +255,7 @@ async function main() {
     const importedAlbums = await window.api.getAlbums()
     const sortedAlbms = sortAlbums(importedAlbums, (a, b) => a.title.localeCompare(b.title))
     
-    populateAlbumCards(sortedAlbms, document.querySelector(".album-container"))
-    document.querySelectorAll(".album-card").forEach(adjustAlbumCardLinewrap)
+    albumCardModule.populateAlbumCards(sortedAlbms, document.querySelector(".album-container"))
     
     document.querySelectorAll(".background-layer").forEach(layer => {
         layer.addEventListener("transitionend", event => {
