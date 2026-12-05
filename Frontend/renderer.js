@@ -1,4 +1,5 @@
 import * as albumCardModule from "./modules/albumCard.js"
+import * as backgroundModule from "./modules/background.js"
 
 async function testLibraryEndpoints() {
     // ImportFromPath
@@ -193,86 +194,16 @@ async function testPlaybackEndpoints() {
 // testQueueEndpoints()
 // testPlaybackEndpoints()
 
-function getCoverUrl(coverData) {
-    if(!coverData.imageData || !coverData.mimeType) return
-    return `url("data:${coverData.mimeType};base64,${coverData.imageData}")`
-}
-
-
-
 function sortAlbums(albums, sortPredicate) {
     return albums.sort(sortPredicate)
 }
 
-let activeAlbum = undefined;
-let activeLayer = document.querySelector(".layer-a")
-let transistionActive = false;
-
-let mousePos = {
-    x: 0,
-    y: 0
-}
-
-function getInactiveLayer() {
-    return activeLayer == "a" ? document.querySelector(".layer-b") : document.querySelector(".layer-a")
-}
-
-function setBackground(albumCardElement) {
-    
-    if(!albumCardElement.querySelector(".cover").style.backgroundImage) return;
-    const coverURL = albumCardElement.querySelector(".cover").style.backgroundImage
-
-    const inactiveLayer = getInactiveLayer()
-
-    inactiveLayer.style.backgroundImage = coverURL
-
-    activeLayer.style.opacity = 0
-    inactiveLayer.style.opacity = 0.5
-    
-    activeAlbum = albumCardElement
-    activeLayer = inactiveLayer
-
-    transistionActive = true
-    setTimeout(() => transistionActive = false, 500)
-}
-
-function updateMousePosition(event) {
-    mousePos.x = event.clientX ?? mousePos.x
-    mousePos.y = event.clientY ?? mousePos.y
-}
-
-function updateBackgroundImage() {
-    requestAnimationFrame(() => {
-        if (transistionActive) return;
-        const element = document.elementFromPoint(mousePos.x, mousePos.y)?.closest(".album-card")
-
-        if(element && activeAlbum !== element)
-            setBackground(element)
-    })
-}
-
 async function main() {
+    backgroundModule.initilize()
+    
     const importedAlbums = await window.api.getAlbums()
     const sortedAlbms = sortAlbums(importedAlbums, (a, b) => a.title.localeCompare(b.title))
-    
-    albumCardModule.populateAlbumCards(sortedAlbms, document.querySelector(".album-container"))
-    
-    document.querySelectorAll(".background-layer").forEach(layer => {
-        layer.addEventListener("transitionend", event => {
-            updateMousePosition(event)
-            updateBackgroundImage()
-        })
-    })
-
-    document.addEventListener("mousemove", (event) => {
-        updateMousePosition(event)
-        updateBackgroundImage()
-    })
-    
-    document.addEventListener("scroll", (event) => {
-        updateMousePosition(event)
-        updateBackgroundImage()
-    })
+    albumCardModule.populateAlbumCards(sortedAlbms, document.querySelector(".album-container"))    
 }
 
 main()
