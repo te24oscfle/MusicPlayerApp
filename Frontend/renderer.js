@@ -1,11 +1,12 @@
 import * as albumCardModule from "./modules/albumCard.js"
 import * as backgroundModule from "./modules/background.js"
+import * as pageManager from "./modules/pageManager.js"
 
 async function testLibraryEndpoints() {
     // ImportFromPath
-    const importResponse = await window.api.importFromPath("E:/Music Library/Hurula/Klass")
-    console.log(`ImportFromPath Response`)
-    console.log(importResponse)
+    // const importResponse = await window.api.importFromPath("E:/Music Library/Hurula/Klass")
+    // console.log(`ImportFromPath Response`)
+    // console.log(importResponse)
 
     // GetAlbums
     const getAlbumsResponse = await window.api.getAlbums()
@@ -190,7 +191,7 @@ async function testPlaybackEndpoints() {
     }, INTERVAL_DURATION*6)
 }
 
-// testLibraryEndpoints()
+// await testLibraryEndpoints()
 // testQueueEndpoints()
 // testPlaybackEndpoints()
 
@@ -203,7 +204,9 @@ async function main() {
     
     const importedAlbums = await window.api.getAlbums()
     const sortedAlbms = sortAlbums(importedAlbums, (a, b) => a.title.localeCompare(b.title))
-    albumCardModule.populateAlbumCards(sortedAlbms, document.querySelector(".album-container"))    
+    albumCardModule.populateAlbumCards(sortedAlbms, document.querySelector(".album-container"))
+    
+    pageManager.openPage("album-page", {albumId: 1})
 }
 
 main()

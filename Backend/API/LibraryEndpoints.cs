@@ -39,7 +39,7 @@ public static class LibraryEndpoints
 
             if(album is null)
                 return Results.NotFound($"No album with albumId {albumId}.");
-            return Results.Ok(albums);
+            return Results.Ok(album);
         });
 
         app.MapGet("/api/library/playlists", () =>
