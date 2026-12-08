@@ -6,6 +6,9 @@ public class Album
     public string Title { get; }
     public string Artist { get; }
     public AlbumCover? AlbumCover { get; private set; }
+    public DateTime ReleaseDate { get; private set; }
+    public int TrackCount {get; private set; }
+    public TimeSpan AlbumDuration {get; private set;}
     public Dictionary<int, List<Track>> Discs { get; private set; }
 
     public Album(int albumId, string title, string artist, AlbumCover? albumCover, Dictionary<int, List<Track>> discs)
@@ -15,6 +18,8 @@ public class Album
         Artist = artist;
         AlbumCover = albumCover;
         Discs = discs;
+
+        UpdateAlbumMetadata();
     }
     
     public Album(int albumId, string title, string artist)
@@ -23,6 +28,42 @@ public class Album
     public Album(string title, string artist)
         : this(0, title, artist, null, new Dictionary<int, List<Track>>()) {}
 
+    private int GetTrackCount()
+    {
+        return Discs.Values.Sum(disc => disc.Count);
+    }
+
+    private DateTime GetReleaseDate()
+    {
+        // Find the first track with a valid release date and return release date or default if no valid release date is found.
+        return Discs
+            .SelectMany(disc => disc.Value)
+            .Select(track => track.Metadata.Date)
+            .FirstOrDefault(date => date != default);
+    }
+
+    private TimeSpan GetAlbumDuration()
+    {
+        return TimeSpan.FromSeconds(
+            Discs.Values.Sum(
+                disc => disc.Sum(
+                    track => track.Metadata.DurationSeconds)));
+    }
+
+    private void UpdateAlbumMetadata()
+    {
+        // Update Track count and album duration
+        TrackCount = GetTrackCount();
+        AlbumDuration = GetAlbumDuration();
+
+        // Update release date if it has not been set yet
+        if(ReleaseDate == default)
+        {
+            DateTime releaseDate = GetReleaseDate();
+            ReleaseDate = releaseDate;
+        }
+    }
+    
     public void InitilizeAlbumCover(AlbumCover albumCover)
     {
         if(AlbumCover is not null)
@@ -52,6 +93,8 @@ public class Album
         disc.Sort((a, b) =>
             a.Metadata.TrackNumber.CompareTo(b.Metadata.TrackNumber)
         );
+
+        UpdateAlbumMetadata();
     }
 
     public void AddTracks(List<Track> tracks)
@@ -82,6 +125,8 @@ public class Album
                 a.Metadata.TrackNumber.CompareTo(b.Metadata.TrackNumber)
             );
         }
+
+        UpdateAlbumMetadata();
     }
 
     public List<Track> GetTracks()

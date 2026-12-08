@@ -26,6 +26,9 @@ namespace CommandSystem
                 Console.Write("\n");
                 Console.WriteLine($"{album.AlbumId}. {album.Title} - {album.Artist}");
                 Console.WriteLine($"{album.Discs.Count} discs");
+                Console.WriteLine($"{album.TrackCount} tracks");
+                Console.WriteLine($"{album.AlbumDuration.Minutes} minutes {album.AlbumDuration.Seconds} seconds");
+                Console.WriteLine($"Released {album.ReleaseDate.ToShortDateString()}");
                 Console.Write("\n");
 
                 foreach(var pair in album.Discs)
