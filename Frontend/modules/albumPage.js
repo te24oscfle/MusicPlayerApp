@@ -2,17 +2,25 @@ import * as backgroundModule from "./background.js"
 import * as albumCoverModule from "./albumCover.js"
 
 // Private Functions
-function getTrackCount(discs) {
-    console.log(typeof(discs))
-    
-    let trackCount = 0
-    discs.forEach(disc => trackCount += disc.length);
-    return trackCount;
+// TODO: Move to utility module
+function formatDuration(timeString) {
+    const [hours, minutes, seconds] = timeString.split(":").map(Number)
+
+    let parts = [];
+    if(hours > 0)
+        parts.push(hours > 1 ? `${hours} hours` : "1 hour")
+
+    if (minutes > 0) 
+        parts.push(minutes > 1 ? `${minutes} minutes` : "1 minute")
+
+    if(seconds > 0 && hours == 0)
+        parts.push(seconds > 1 ? `${seconds} seconds` : "1 second")
+
+    return parts.join(" ") || "0 seconds"
 }
 
-// Public Functions
-export function construct(albumData) {
-    console.log(albumData)
+function setAlbumMetadata(albumData) {
+    const date = new Date(albumData.releaseDate);
 
     let albumTitle = document.querySelector(".album-page .album-title")
     let albumArtist = document.querySelector(".album-page .album-artist")
@@ -22,7 +30,18 @@ export function construct(albumData) {
 
     albumTitle.textContent = albumData.title
     albumArtist.textContent = albumData.artist
-    albumTitle.trackCount = `${getTrackCount(albumData.discs)} tracks`
+    trackCount.textContent = `${albumData.trackCount} tracks`
+    releaseYear.textContent = date.toLocaleDateString();
+    albumDuration.textContent = formatDuration(albumData.albumDuration);
+}
+
+// Public Functions
+export function construct(albumData) {
+    console.log(albumData)
+
+    
+
+    setAlbumMetadata(albumData)    
 
     const coverURL = albumCoverModule.getCoverUrl(albumData.albumCover)
     backgroundModule.setBackground(coverURL)
