@@ -25,7 +25,7 @@ async function handleLibraryPage(data) {
 }
 
 async function handleAlbumPage(data) {
-    let albumId = data.albumId
+    const albumId = data.albumId
 
     if(typeof(albumId) != "number") {
         // Open "Not Found" page
@@ -33,7 +33,7 @@ async function handleAlbumPage(data) {
         return;
     }
 
-    let albumData = await window.api.getAlbum(albumId)
+    const albumData = await window.api.getAlbum(albumId)
     albumPageModule.construct(albumData)
     
     setPage("album-page")

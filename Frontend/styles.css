@@ -280,3 +280,63 @@ section {
 .album-card .album-artist:hover {
     text-decoration: underline;
 }
+
+.album-page {
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+
+    padding: 40px;
+    padding-bottom: 0px;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+
+    /* Hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.album-page .header {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: auto;
+
+    margin: 20px 100px 10px 100px;
+}
+
+.album-page .header .metadata {
+    width: 100%;
+    height: 70%;
+    
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.metadata h2 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.album-page .album-cover {
+    width: 185px;
+    height: 185px;
+    flex-shrink: 0;
+
+    background-color: #505050;
+    border-radius: 8px;
+
+    background-position: center;
+    background-size: cover;
+}

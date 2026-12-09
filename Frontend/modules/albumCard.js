@@ -32,6 +32,7 @@ function adjustAlbumCardLinewrap(albumCard) {
 // =========================
 export async function populateAlbumCards(albumData, container) {
     // Create album card for each album
+    console.log(albumData)
     albumData.forEach(album => {
         const albumCard = document.createElement("div")
         albumCard.className = "album-card"

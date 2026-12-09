@@ -22,6 +22,8 @@ function formatDuration(timeString) {
 function setAlbumMetadata(albumData) {
     const date = new Date(albumData.releaseDate);
 
+    
+    let albumCover = document.querySelector(".album-page .album-cover")
     let albumTitle = document.querySelector(".album-page .album-title")
     let albumArtist = document.querySelector(".album-page .album-artist")
     let releaseYear = document.querySelector(".album-page .release-year")
@@ -33,16 +35,66 @@ function setAlbumMetadata(albumData) {
     trackCount.textContent = `${albumData.trackCount} tracks`
     releaseYear.textContent = date.toLocaleDateString();
     albumDuration.textContent = formatDuration(albumData.albumDuration);
+    
+    if(albumData.albumCover)
+        albumCover.style.backgroundImage = albumCoverModule.getCoverUrl(albumData.albumCover)
+}
+
+function setBackground(albumData) {
+    const coverURL = albumCoverModule.getCoverUrl(albumData.albumCover)
+    backgroundModule.setBackground(coverURL)
+}
+
+function createTrackCard(trackData) {
+    const trackCard = document.createElement("div")
+    trackCard.className = "track-card"
+
+    console.log(trackData.metadata)
+
+    const trackNumber = document.createElement("p")
+    trackNumber.className = "track-number"
+    trackNumber.textContent = trackData.metadata.trackNumber
+    
+    const metadataDiv = document.createElement("div")
+
+    const trackTitle = document.createElement("p")
+    trackTitle.className = "track-title"
+    trackTitle.textContent = trackData.metadata.title
+
+    const trackArtist = document.createElement("p")
+    trackArtist.className = "track-artist"
+    trackArtist.textContent = trackData.metadata.artist
+
+    const trackAlbum = document.createElement("p")
+    trackAlbum.className = "track-album"
+    trackAlbum.textContent = trackData.metadata.album
+
+    const trackDuration = document.createElement("p")
+    trackDuration.className = "track-duration"
+    trackDuration.textContent = trackData.metadata.durationSeconds
+
+    metadataDiv.append(trackTitle, trackArtist)
+    trackCard.append(trackNumber, metadataDiv, trackAlbum, trackDuration)
+    return trackCard
+}
+
+function addTracks(albumData, container) {
+    Object.values(albumData.discs).forEach(disc => {
+        Object.values(disc).forEach(trackData => {
+            container.append(createTrackCard(trackData))
+        })
+    });
 }
 
 // Public Functions
 export function construct(albumData) {
-    console.log(albumData)
-
-    
-
     setAlbumMetadata(albumData)    
 
-    const coverURL = albumCoverModule.getCoverUrl(albumData.albumCover)
-    backgroundModule.setBackground(coverURL)
+    console.log(albumData)
+
+    const container = document.querySelector(".album-page .tracks .container")
+    container.replaceChildren()
+    addTracks(albumData, container)
+
+    setBackground(albumData)
 }
