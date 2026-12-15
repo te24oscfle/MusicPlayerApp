@@ -18,6 +18,11 @@ async function testLibraryEndpoints() {
     console.log("GetAlbum Response:")
     console.log(getAlbumResponse)
 
+    // GetAlbumCover
+    const getAlbumCoverResponse = await window.api.getAlbumCover(2)
+    console.log("GetAlbumCover Response:")
+    console.log(getAlbumCoverResponse)
+
     // GetPlaylists
     const getPlaylistsResponse = await window.api.getPlaylists()
     console.log(`GetPlaylists Response:`)

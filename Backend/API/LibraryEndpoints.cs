@@ -42,6 +42,20 @@ public static class LibraryEndpoints
             return Results.Ok(album);
         });
 
+        app.MapGet("/api/library/albums/covers", ([FromQuery] int albumCoverId) =>
+        {
+            Console.WriteLine(albumCoverId);
+            
+            if(albumCoverId <= 0)
+                return Results.BadRequest("Invalid albumId.");
+            
+            AlbumCover? albumCover = DatabaseHelper.GetAlbumCoverFromId(albumCoverId);
+
+            if(albumCover is null)
+                return Results.NotFound($"No album cover with albumCoverId {albumCoverId}.");
+            return Results.Ok(albumCover);
+        });
+
         app.MapGet("/api/library/playlists", () =>
         {
            List<Playlist> playlists = DatabaseManager.GetPlaylists();

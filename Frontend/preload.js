@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld('api', {
     importFromPath: (path) => ipcRenderer.invoke("import-from-path", path),
     getAlbums: () => ipcRenderer.invoke("get-albums"),
     getAlbum: (albumId) => ipcRenderer.invoke("get-album", albumId),
+    getAlbumCover: (albumCoverId) => ipcRenderer.invoke("get-album-cover", albumCoverId),
     getPlaylists: () => ipcRenderer.invoke("get-playlists"),
     deletePlaylists: (playlistIds) => ipcRenderer.invoke("delete-playlists", playlistIds),
     getPlaylist: (playlistId) => ipcRenderer.invoke("get-playlist", playlistId),

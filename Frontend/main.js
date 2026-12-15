@@ -165,6 +165,15 @@ async function handleGetAlbum(event, albumId) {
     return await response.json()
 }
 
+async function handleGetAlbumCover(event, albumCoverId) {
+    const response = await fetch(`${API_URL}/api/library/albums/covers?albumCoverId=${albumCoverId}`)
+
+    if(!response.ok)
+        throw new Error(`${response.status} ${response.statusText}`)
+
+    return await response.json()
+}
+
 async function handleGetPlaylists() {
     const response = await fetch(`${API_URL}/api/library/playlists`)
 
@@ -466,6 +475,7 @@ async function handleSeek(event, positionInSeconds) {
 ipcMain.handle("import-from-path", handleImportFromPath)
 ipcMain.handle("get-albums", handleGetAlbums)
 ipcMain.handle("get-album", handleGetAlbum)
+ipcMain.handle("get-album-cover", handleGetAlbumCover)
 ipcMain.handle("get-playlists", handleGetPlaylists)
 ipcMain.handle("delete-playlists", handleDeletePlaylists)
 ipcMain.handle("get-playlist", handleGetPlaylist)
