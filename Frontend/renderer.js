@@ -191,7 +191,7 @@ async function testPlaybackEndpoints() {
     }, INTERVAL_DURATION*6)
 }
 
-// await testLibraryEndpoints()
+await testLibraryEndpoints()
 // testQueueEndpoints()
 // testPlaybackEndpoints()
 

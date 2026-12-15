@@ -150,22 +150,22 @@ namespace Database
                     continue;
                 }
 
-                AlbumCover? currentAlbumCover = track.Metadata.AlbumCover;
+                AlbumCover? currentAlbumCover = DatabaseHelper.GetAlbumCoverFromId(track.Metadata.AlbumCoverId ?? 0);
                 AlbumCover? newAlbumCover;
-                string? currentHash = track.Metadata.AlbumCover?.Hash;
+                string? currentHash = currentAlbumCover?.Hash;
                 string newHash = AlbumCover.GetHashFromImageData(pictureInfo.PictureData);
 
                 if(currentAlbumCover is null || currentHash != newHash)
                 {
                     newAlbumCover = new AlbumCover(pictureInfo);
-                    newTrack.InitilizeAlbumCover(newAlbumCover);
+                    newTrack.InitilizeAlbumCover(newAlbumCover.AlbumCoverId);
                     newAlbumCovers.Add(newAlbumCover);
                 }
                 else
                 {
-                    newAlbumCover = track.Metadata.AlbumCover;
+                    newAlbumCover = currentAlbumCover;
                     if(newAlbumCover is not null)
-                        newTrack.InitilizeAlbumCover(newAlbumCover);
+                        newTrack.InitilizeAlbumCover(newAlbumCover.AlbumCoverId);
                 };
                 
                 newTracks.Add(newTrack);
@@ -213,7 +213,7 @@ namespace Database
                     command.Parameters.AddWithValue("album", metadata.Album);
                     command.Parameters.AddWithValue("album_artist", metadata.AlbumArtist);
                     command.Parameters.AddWithValue("track_number", metadata.TrackNumber);
-                    command.Parameters.AddWithValue("album_cover_id", metadata.AlbumCover?.AlbumCoverId ?? 0);
+                    command.Parameters.AddWithValue("album_cover_id", metadata.AlbumCoverId ?? 0);
                     command.Parameters.AddWithValue("disc_number", metadata.DiscNumber);
                     command.Parameters.AddWithValue("duration_seconds", metadata.DurationSeconds);
                     command.Parameters.AddWithValue("date", metadata.Date.ToString());
@@ -458,7 +458,7 @@ namespace Database
 
         #region Playlists
 
-        public static bool AddPlaylist(Playlist playlist)
+    public static bool AddPlaylist(Playlist playlist)
         {
             lock(playlistLock)
             {

@@ -10,7 +10,7 @@ public class TrackMetadata
     public string Artist { get; }
     public string Album { get; }
     public string AlbumArtist { get; }
-    public AlbumCover? AlbumCover { get; internal set; }
+    public int? AlbumCoverId { get; internal set; }
     public int TrackNumber { get; }
     public int DiscNumber { get; }
     public int DurationSeconds { get; }
@@ -79,15 +79,15 @@ public class Track
     public Track(int trackId, string filePath) 
         : this(trackId, filePath, 0, new TrackMetadata(new ATL.Track(filePath)), File.Exists(filePath)) {}
     
-    public void InitilizeAlbumCover(AlbumCover albumCover)
+    public void InitilizeAlbumCover(int? albumCoverId)
     {
         if(!IsAvailable)
             throw new InvalidOperationException("Track is unavailable.");
         
-        if(Metadata.AlbumCover is not null)
+        if(Metadata.AlbumCoverId is not null)
             throw new InvalidOperationException("The AlbumCover is already initilized.");
         
-        Metadata.AlbumCover = albumCover;
+        Metadata.AlbumCoverId = albumCoverId;
     }
 
     public bool IsSynced()

@@ -148,7 +148,7 @@ public static class Library
                     // Initilize track with album cover
                     try
                     {
-                        track.InitilizeAlbumCover(albumCover);
+                        track.InitilizeAlbumCover(albumCover.AlbumCoverId);
                     } 
                     catch (Exception e)
                     {
@@ -171,7 +171,8 @@ public static class Library
                 Album album = new Album(albumTitle, albumArtist);
                 album.AddTracks(albumTracks);
 
-                AlbumCover? albumCover = album.GetTracks().FirstOrDefault()!.Metadata.AlbumCover;
+                AlbumCover? albumCover = DatabaseHelper.GetAlbumCoverFromId(
+                    album.GetTracks().FirstOrDefault()!.Metadata.AlbumCoverId ?? 0);
                 if(albumCover is not null)
                 {
                     album.InitilizeAlbumCover(albumCover); 

@@ -576,9 +576,9 @@ namespace Database
             );
 
             // Initilize AlbumCover
-            AlbumCover? albumCover = GetAlbumCoverFromId(reader.GetInt32(reader.GetOrdinal("album_cover_id")));
-            if(albumCover is not null)
-                track.InitilizeAlbumCover(albumCover);
+            int? albumCoverId = reader.GetInt32(reader.GetOrdinal("album_cover_id"));
+            if(albumCoverId is not null)
+                track.InitilizeAlbumCover(albumCoverId);
             
             return track;
         }
@@ -587,7 +587,7 @@ namespace Database
         {
             TrackMetadata metadata = track.Metadata;
 
-            int albumCoverId = metadata.AlbumCover?.AlbumCoverId ?? 0;
+            int albumCoverId = metadata.AlbumCoverId ?? 0;
 
             command.Parameters.AddWithValue("file_path", track.FilePath);
             command.Parameters.AddWithValue("album_id", track.AlbumId);
