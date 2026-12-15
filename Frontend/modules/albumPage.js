@@ -46,35 +46,31 @@ function setBackground(albumData) {
 }
 
 function createTrackCard(trackData) {
-    const trackCard = document.createElement("div")
+    const trackCard = document.createElement("tr")
     trackCard.className = "track-card"
 
     console.log(trackData.metadata)
 
-    const trackNumber = document.createElement("p")
+    const trackNumber = document.createElement("td")
     trackNumber.className = "track-number"
     trackNumber.textContent = trackData.metadata.trackNumber
-    
-    const metadataDiv = document.createElement("div")
 
-    const trackTitle = document.createElement("p")
-    trackTitle.className = "track-title"
-    trackTitle.textContent = trackData.metadata.title
+    const titleArtistTd = document.createElement("td")
 
-    const trackArtist = document.createElement("p")
-    trackArtist.className = "track-artist"
-    trackArtist.textContent = trackData.metadata.artist
+    const titleSpan = document.createElement("span")
+    titleSpan.className = "title"
+    titleSpan.textContent = trackData.metadata.title
 
-    const trackAlbum = document.createElement("p")
-    trackAlbum.className = "track-album"
-    trackAlbum.textContent = trackData.metadata.album
+    const artistSpan = document.createElement("span")
+    artistSpan.className = "artist"
+    artistSpan.textContent = trackData.metadata.artist
 
-    const trackDuration = document.createElement("p")
+    const trackDuration = document.createElement("td")
     trackDuration.className = "track-duration"
     trackDuration.textContent = trackData.metadata.durationSeconds
 
-    metadataDiv.append(trackTitle, trackArtist)
-    trackCard.append(trackNumber, metadataDiv, trackAlbum, trackDuration)
+    titleArtistTd.append(titleSpan, artistSpan)
+    trackCard.append(trackNumber, titleArtistTd, trackDuration)
     return trackCard
 }
 
@@ -86,14 +82,18 @@ function addTracks(albumData, container) {
     });
 }
 
+function clearTrackContainer() {
+    document.querySelector(".album-page .track-container tbody").replaceChildren()
+}
+
 // Public Functions
 export function construct(albumData) {
     setAlbumMetadata(albumData)    
 
     console.log(albumData)
 
-    const container = document.querySelector(".album-page .tracks .container")
-    container.replaceChildren()
+    const container = document.querySelector(".album-page .track-container table")
+    clearTrackContainer()
     addTracks(albumData, container)
 
     setBackground(albumData)
