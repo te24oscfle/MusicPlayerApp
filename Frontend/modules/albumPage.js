@@ -56,10 +56,13 @@ function createTrackCard(trackData) {
     trackNumber.textContent = trackData.metadata.trackNumber
 
     const titleArtistTd = document.createElement("td")
+    titleArtistTd.className = "title-artist"
 
     const titleSpan = document.createElement("span")
     titleSpan.className = "title"
     titleSpan.textContent = trackData.metadata.title
+
+    const breakline = document.createElement("br")
 
     const artistSpan = document.createElement("span")
     artistSpan.className = "artist"
@@ -69,7 +72,7 @@ function createTrackCard(trackData) {
     trackDuration.className = "track-duration"
     trackDuration.textContent = trackData.metadata.durationSeconds
 
-    titleArtistTd.append(titleSpan, artistSpan)
+    titleArtistTd.append(titleSpan, breakline, artistSpan)
     trackCard.append(trackNumber, titleArtistTd, trackDuration)
     return trackCard
 }
@@ -92,7 +95,7 @@ export function construct(albumData) {
 
     console.log(albumData)
 
-    const container = document.querySelector(".album-page .track-container table")
+    const container = document.querySelector(".album-page .track-container table tbody")
     clearTrackContainer()
     addTracks(albumData, container)
 
