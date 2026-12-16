@@ -22,7 +22,6 @@ function formatDuration(timeString) {
 function setAlbumMetadata(albumData) {
     const date = new Date(albumData.releaseDate);
 
-    
     let albumCover = document.querySelector(".album-page .album-cover")
     let albumTitle = document.querySelector(".album-page .album-title")
     let albumArtist = document.querySelector(".album-page .album-artist")
@@ -69,7 +68,7 @@ function createTrackCard(trackData) {
     artistSpan.textContent = trackData.metadata.artist
 
     const trackDuration = document.createElement("td")
-    trackDuration.className = "track-duration"
+    trackDuration.className = "duration"
     trackDuration.textContent = trackData.metadata.durationSeconds
 
     titleArtistTd.append(titleSpan, breakline, artistSpan)

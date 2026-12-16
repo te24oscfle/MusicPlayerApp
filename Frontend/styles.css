@@ -5,6 +5,8 @@
     padding: 0;
 
     box-sizing: border-box;
+
+    user-select: none;
 }
 
 html, body {
@@ -281,6 +283,10 @@ section {
     text-decoration: underline;
 }
 
+/* ======================================= */
+/* ======= ALBUM PAGE */
+/* ======================================= */
+
 .album-page {
     justify-content: flex-start;
     align-items: center;
@@ -314,17 +320,38 @@ section {
     margin-bottom: 20px;
 }
 
-.album-page .header .metadata {
+.album-page .header .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
     width: 100%;
-    height: 90%;
+    height: 25vh;
 
-    margin: 20px;
+    padding: 20px 0px 20px 0px;
+    margin: 0px 20px;
+}
 
-    color: #E5E5E5;
+.album-page .header .container .actions {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    
+    width: 100%;
+    height: 25%;
+}
 
+.album-page .header .container .metadata {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
+    
+    width: 100%;
+    height: 75%;
+
+    color: #E5E5E5;
 }
 
 .metadata .album-title {
@@ -351,16 +378,6 @@ section {
     font-weight: 300;
 }
 
-.album-page .header .actions {
-    width: 100%;
-    height: 25%;
-    
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex-direction: column;
-}
-
 .album-page .header .album-cover {
     height: 100%;
     aspect-ratio: 1/1;
@@ -379,10 +396,12 @@ section {
     width: 90%;
     height: auto;
 
+    margin-bottom: 40px;
+
     background-color: rgba(0,0,0,0.25);
     border-radius: 8px;
     
-    overflow-x: auto;
+    overflow: visible;
 
     color: #E5E5E5;
     font-weight: 300;
@@ -390,8 +409,9 @@ section {
 
 .album-page .track-container table {
     width: 100%;
-    height: 100%;
     border-collapse: collapse;
+
+    border-radius: 8px;
 
     table-layout: fixed;
 }
@@ -411,21 +431,56 @@ section {
 .album-page .track-container .index-column {
     width: 53px;
     text-align: center;
+
+    border-radius: 8px 0 0 0;
 }
 
-.album-page .track-container th:last-child {
+.album-page .track-container .title-artist-column {
+    width: 70%;
+}
+
+.album-page .track-container .duration-column {
+    border-radius: 0 8px 0 0;
     text-align: right;
+    padding-right: 60px;
 }
 
 .album-page .track-container tbody tr {
     height: 53px;
     font-size: 14px;
+
+    transition: 0.1s;
+    transition-property: background-color;
+}
+
+.album-page .track-container tbody tr:hover {
+    background-color: rgba(15,15,15,0.25);
+    transition: 0.1s;
+    transition-property: background-color;
+}
+
+.album-page .track-container tbody tr:last-child {
+    border-radius: 0px 0px 8px 8px;
 }
 
 .album-page .track-container .track-number {
     text-align: center;
 }
 
+.album-page .track-container .title-artist {
+    width: 70%;
+}
+
 .album-page .track-container .title-artist .title {
     font-weight: 500;
+}
+
+.album-page .track-container .title-artist .artist:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.album-page .track-container .track-card .duration {
+    padding-right: 60px;
+    text-align: right;
 }

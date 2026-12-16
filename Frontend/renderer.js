@@ -211,7 +211,7 @@ async function main() {
     const sortedAlbms = sortAlbums(importedAlbums, (a, b) => a.title.localeCompare(b.title))
     albumCardModule.populateAlbumCards(sortedAlbms, document.querySelector(".album-container"))
     
-    pageManager.openPage("album-page", {albumId: 2})
+    pageManager.openPage("album-page", {albumId: 1})
 }
 
 main()
